@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+    <item
+        android:id="@+id/mapsFragment"
+        android:icon="@drawable/ic_map_24"
+        android:title="Карта" />
+    <item
+        android:id="@+id/markersListFragment"
+        android:icon="@drawable/ic_list_24"
+        android:title="Мои точки" />
+</menu>

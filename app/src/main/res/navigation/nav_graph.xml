@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<navigation xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/nav_graph"
+    app:startDestination="@id/mapsFragment">
+
+    <fragment
+        android:id="@+id/mapsFragment"
+        android:name="ru.netology.nmedia.ui.MapsFragment"
+        android:label="Карта"
+        tools:layout="@layout/fragment_maps">
+        <action
+            android:id="@+id/action_mapsFragment_to_markersListFragment"
+            app:destination="@id/markersListFragment" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/markersListFragment"
+        android:name="ru.netology.nmedia.ui.MarkersListFragment"
+        android:label="Мои точки"
+        tools:layout="@layout/fragment_markers_list" />
+
+</navigation>
