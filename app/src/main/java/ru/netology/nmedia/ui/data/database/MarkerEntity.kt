@@ -11,5 +11,6 @@ data class MarkerEntity(
     val longitude: Double,
     val title: String,
     val description: String,
+    val zoom: Float = 15f,
     val createdAt: Long = System.currentTimeMillis()
 )

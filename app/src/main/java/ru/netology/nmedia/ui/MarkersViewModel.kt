@@ -17,8 +17,8 @@ class MarkersViewModel(
     private val _navigateToMap = MutableLiveData<MarkerEntity?>()
     val navigateToMap: LiveData<MarkerEntity?> = _navigateToMap
 
-    private val _markerToEdit = MutableLiveData<MarkerEntity?>()
-    val markerToEdit: LiveData<MarkerEntity?> = _markerToEdit
+    private val _moveToMarker = MutableLiveData<Triple<Double, Double, Float>>()
+    val moveToMarker: LiveData<Triple<Double, Double, Float>> = _moveToMarker
 
     fun saveMarker(marker: MarkerEntity) {
         viewModelScope.launch {
@@ -44,11 +44,11 @@ class MarkersViewModel(
         _navigateToMap.value = null
     }
 
-    fun editMarker(marker: MarkerEntity) {
-        _markerToEdit.value = marker
+    fun moveToMarker(lat: Double, lon: Double, zoom: Float) {
+        _moveToMarker.value = Triple(lat, lon, zoom)
     }
 
-    fun onMarkerEdited() {
-        _markerToEdit.value = null
+    fun onMarkerMoved() {
+        _moveToMarker.value = null
     }
 }

@@ -1,0 +1,29 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="48dp"
+    android:height="48dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24">
+
+    <!-- Внешний белый ободок (круг) -->
+    <path
+        android:fillColor="#00000000"
+        android:strokeColor="#D81B60"
+        android:strokeWidth="2"
+        android:pathData="M12,2C6.48,2 2,6.48 2,12s4.48,10 10,10 10,-4.48 10,-10S17.52,2 12,2z"/>
+
+    <!-- Вертикальная линия крестика -->
+    <path
+        android:fillColor="#43A047"
+        android:pathData="M11,4h2v16h-2z"/>
+
+    <!-- Горизонтальная линия крестика -->
+    <path
+        android:fillColor="#43A047"
+        android:pathData="M4,11h16v2h-16z"/>
+
+    <!-- Центральная зеленая точка -->
+    <path
+        android:fillColor="#D81B60"
+        android:pathData="M10,10h4v4h-4z"/>
+
+</vector>

@@ -4,45 +4,35 @@ cardview = "1.0.0"
 kotlin = "2.3.21"
 coreKtx = "1.18.0"
 appcompat = "1.7.1"
-mapsMobile = "4.29.0-navikit"
-mapsMobileVersion = "4.30.0-navikit"
 material = "1.14.0"
 activity = "1.13.0"
 constraintlayout = "2.2.1"
 navigationSafeArgs = "2.9.8"
-
-# Добавьте эти версии
 navigation = "2.9.8"
 room = "2.8.4"
 lifecycle = "2.10.0"
 coroutines = "1.11.0"
 fragment = "1.8.9"
 viewpager2 = "1.1.0"
+yandexMapsMobile = "4.30.0-navikit"
 
 [libraries]
 androidx-cardview = { module = "androidx.cardview:cardview", version.ref = "cardview" }
 androidx-core-ktx = { group = "androidx.core", name = "core-ktx", version.ref = "coreKtx" }
 androidx-appcompat = { group = "androidx.appcompat", name = "appcompat", version.ref = "appcompat" }
 androidx-viewpager2 = { module = "androidx.viewpager2:viewpager2", version.ref = "viewpager2" }
-maps-mobile = { module = "com.yandex.android:maps.mobile", version.ref = "mapsMobile" }
-maps-mobile-v4300lite = { module = "com.yandex.android:maps.mobile", version.ref = "mapsMobileVersion" }
+maps-mobile-full = { module = "com.yandex.android:maps.mobile", version.ref = "yandexMapsMobile" }
 material = { group = "com.google.android.material", name = "material", version.ref = "material" }
 androidx-activity = { group = "androidx.activity", name = "activity", version.ref = "activity" }
 androidx-constraintlayout = { group = "androidx.constraintlayout", name = "constraintlayout", version.ref = "constraintlayout" }
-
-# Добавьте эти библиотеки
 androidx-navigation-fragment-ktx = { group = "androidx.navigation", name = "navigation-fragment-ktx", version.ref = "navigation" }
 androidx-navigation-ui-ktx = { group = "androidx.navigation", name = "navigation-ui-ktx", version.ref = "navigation" }
-
 androidx-room-runtime = { group = "androidx.room", name = "room-runtime", version.ref = "room" }
 androidx-room-ktx = { group = "androidx.room", name = "room-ktx", version.ref = "room" }
 androidx-room-compiler = { group = "androidx.room", name = "room-compiler", version.ref = "room" }
-
 androidx-lifecycle-viewmodel-ktx = { group = "androidx.lifecycle", name = "lifecycle-viewmodel-ktx", version.ref = "lifecycle" }
 androidx-lifecycle-livedata-ktx = { group = "androidx.lifecycle", name = "lifecycle-livedata-ktx", version.ref = "lifecycle" }
-
 kotlinx-coroutines-android = { group = "org.jetbrains.kotlinx", name = "kotlinx-coroutines-android", version.ref = "coroutines" }
-
 androidx-fragment-ktx = { group = "androidx.fragment", name = "fragment-ktx", version.ref = "fragment" }
 
 [plugins]

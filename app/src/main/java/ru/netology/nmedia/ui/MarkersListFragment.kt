@@ -1,10 +1,10 @@
 package ru.netology.nmedia.ui
 
 import android.os.Bundle
+import android.util.Log
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
-import android.widget.Toast
 import androidx.fragment.app.Fragment
 import androidx.fragment.app.viewModels
 import androidx.lifecycle.lifecycleScope
@@ -21,6 +21,10 @@ class MarkersListFragment : Fragment() {
     private val binding get() = _binding!!
 
     private lateinit var adapter: MarkersAdapter
+
+    companion object {
+        private const val TAG = "MarkersListFragment"
+    }
 
     private val viewModel: MarkersViewModel by viewModels {
         val database = AppDatabase.getDatabase(requireContext())
@@ -47,19 +51,16 @@ class MarkersListFragment : Fragment() {
     private fun setupRecyclerView() {
         adapter = MarkersAdapter(
             onItemClick = { marker ->
-                // Переход к карте с выбранным маркером
-                viewModel.navigateToMap(marker)
+                Log.d(TAG, "onItemClick: ${marker.title}, zoom=${marker.zoom}")
+                viewModel.moveToMarker(marker.latitude, marker.longitude, marker.zoom)
                 findNavController().popBackStack()
             },
             onEditClick = { marker ->
-                // Редактирование маркера
                 val dialog = AddEditMarkerDialogFragment.newInstance(marker)
                 dialog.show(childFragmentManager, "EditMarkerDialog")
             },
             onDeleteClick = { marker ->
-                // Удаление маркера
                 viewModel.deleteMarker(marker)
-                Toast.makeText(requireContext(), "Маркер удален", Toast.LENGTH_SHORT).show()
             }
         )
 

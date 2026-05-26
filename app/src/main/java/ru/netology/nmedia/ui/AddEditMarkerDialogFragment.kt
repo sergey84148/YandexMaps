@@ -19,6 +19,7 @@ class AddEditMarkerDialogFragment : DialogFragment() {
 
     private var latitude: Double = 0.0
     private var longitude: Double = 0.0
+    private var zoom: Float = 15f
     private var editingMarkerId: Long = 0L
     private var editingTitle: String = ""
     private var editingDescription: String = ""
@@ -34,6 +35,7 @@ class AddEditMarkerDialogFragment : DialogFragment() {
             editingMarkerId = it.getLong("marker_id", 0L)
             latitude = it.getDouble("latitude", 0.0)
             longitude = it.getDouble("longitude", 0.0)
+            zoom = it.getFloat("zoom", 15f)
 
             if (editingMarkerId != 0L) {
                 editingTitle = it.getString("marker_title", "")
@@ -74,7 +76,8 @@ class AddEditMarkerDialogFragment : DialogFragment() {
             latitude = latitude,
             longitude = longitude,
             title = title,
-            description = description
+            description = description,
+            zoom = zoom
         )
 
         viewModel.saveMarker(marker)
@@ -83,11 +86,12 @@ class AddEditMarkerDialogFragment : DialogFragment() {
     }
 
     companion object {
-        fun newInstance(latitude: Double, longitude: Double): AddEditMarkerDialogFragment {
+        fun newInstance(latitude: Double, longitude: Double, zoom: Float): AddEditMarkerDialogFragment {
             val fragment = AddEditMarkerDialogFragment()
             val args = Bundle()
             args.putDouble("latitude", latitude)
             args.putDouble("longitude", longitude)
+            args.putFloat("zoom", zoom)
             args.putLong("marker_id", 0L)
             fragment.arguments = args
             return fragment
@@ -99,6 +103,7 @@ class AddEditMarkerDialogFragment : DialogFragment() {
             args.putLong("marker_id", marker.id)
             args.putDouble("latitude", marker.latitude)
             args.putDouble("longitude", marker.longitude)
+            args.putFloat("zoom", marker.zoom)
             args.putString("marker_title", marker.title)
             args.putString("marker_description", marker.description)
             fragment.arguments = args

@@ -60,7 +60,9 @@ dependencies {
     implementation(libs.androidx.constraintlayout)
     implementation(libs.androidx.activity)
     implementation(libs.material)
-    implementation(libs.maps.mobile)
+
+    // Яндекс Карты - ПОЛНАЯ ВЕРСИЯ (включает поиск)
+    implementation(libs.maps.mobile.full)
 
     // Navigation
     implementation(libs.androidx.navigation.fragment.ktx)
@@ -80,8 +82,7 @@ dependencies {
 
     // Fragment
     implementation(libs.androidx.fragment.ktx)
-    implementation(libs.maps.mobile.v4300lite)
+
     // ViewPager2 для переключения экранов
     implementation(libs.androidx.viewpager2)
-
 }
